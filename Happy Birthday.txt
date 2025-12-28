@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Always Together — Birthday Memories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merienda+One&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#fff7f2;
+    --text:#6b5040;
+    --card:#ffffff;
+    --accent1:#f5b57a;
+    --accent2:#ec7b83;
+  }
+  body.dark{
+    --bg:#0f1316;
+    --text:#f7e8d8;
+    --card:#1b1f23;
+  }
+
+  html,body{
+    margin:0;
+    font-family:Georgia,serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.25s;
+    position:relative;         /* NEW */
+    overflow-x:hidden;         /* NEW */
+  }
+
+  .wrap{max-width:1100px;margin:28px auto;padding:20px;position:relative;z-index:10}
+
+  .title{
+    font-family:"Merienda One",cursive;
+    font-size:68px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;color:transparent;text-align:center;margin:0;
+  }
+  .subtitle{text-align:center;margin-top:8px;font-family:"Playfair Display",serif}
+
+  .toggle{
+    position:fixed;top:12px;right:12px;font-size:26px;cursor:pointer;
+    background:var(--card);padding:10px 14px;border-radius:14px;box-shadow:0 0 10px rgba(0,0,0,.15);z-index:5000;
+  }
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:24px}
+  .card{background:var(--card);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,0.08);position:relative}
+  .card img{
+    width:100%;height:320px;aspect-ratio:1/1;object-fit:cover;border-radius:10px;
+    cursor:zoom-in;transition:.3s;
+  }
+  @media(max-width:700px){.card img{height:240px}}
+  .caption{text-align:center;margin-top:10px;font-family:"Playfair Display",serif}
+  .btn-row{text-align:center;margin-top:10px}
+  .btn{padding:8px 12px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#fff;font-weight:700;cursor:pointer}
+
+  /* ZOOM */
+  .zoom-modal{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(0,0,0,0.66);z-index:4000;opacity:0;visibility:hidden;transition:.2s
+  }
+  .zoom-modal.visible{opacity:1;visibility:visible}
+  .zoom-modal img{max-width:90%;max-height:90%;border-radius:10px}
+
+  /* MESSAGE LIST */
+  .message-list{
+    margin-top:30px;display:flex;flex-direction:column;gap:12px;
+    max-height:350px;overflow:auto;padding-right:6px
+  }
+  .msg{
+    background:var(--card);padding:12px;border-radius:10px;
+    font-family:"Great Vibes",cursive;font-size:20px;position:relative;
+    border:1px solid rgba(255,255,255,.15)
+  }
+  .msg button{
+    background:none;border:none;cursor:pointer;font-size:16px;color:var(--accent2)
+  }
+
+  .message-section{margin-top:28px;background:var(--card);padding:14px;border-radius:12px}
+  textarea{width:100%;min-height:85px;border-radius:12px;padding:10px;resize:vertical;border:1px solid rgba(0,0,0,0.1)}
+
+  /* Heart Burst Animation */
+  @keyframes heartFloat{
+    0%{opacity:1;transform:translateY(0) scale(.8)}
+    100%{opacity:0;transform:translateY(-60px) scale(1.6)}
+  }
+  .heart{
+    position:absolute;
+    bottom:0;
+    font-size:18px;
+    animation:heartFloat 1.4s forwards;
+    z-index:9999;       /* NEW */
+  }
+</style>
+</head>
+<body>
+
+<!-- Night Mode Toggle -->
+<div class="toggle" id="mode">🌙</div>
+
+<div class="wrap">
+
+  <h1 class="title">Always Together</h1>
+  <div class="subtitle">A collection of cherished memories 🧡</div>
+
+  <!-- PHOTOS -->
+  <div class="grid">
+
+    <div class="card">
+      <img src="https://i.ibb.co/r2DwT8nJ/1.jpg">
+      <div class="caption">“Cake khaane aaye the… par cake hi humko kha gaya 🎂🤣”</div>
+      <div class="btn-row"><button class="btn surprise">Surprise</button></div>
+    </div>
+    <div class="card"><img src="https://i.ibb.co/GQc9QSZq/2.jpg"><div class="caption">“Selfie mein sab fit aaye… par life mein kab fit aayenge? 😌📚"</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/FLMfXfHf/3.jpg"><div class="caption">“Teacher ho ya heroine?… interval tak pata nahi 💃📚”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/7t1Y1XYC/4.jpg"><div class="caption">“Hum 6… aur shaadi ek bhi nahi… par ready hum sab 🤣💅”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/670tJ54B/5.jpg"><div class="caption">“Dosti level: outfit same, kaand bhi same 😎👯‍♀️”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/dHQp9J1/6.jpg"><div class="caption">“Hum modern students… padhai kam, reflection zyada 📸🤓”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/wZKcKRgZ/7.jpg"><div class="caption">“Hum simple hai… bas kapde glamorous hai 😌✨”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/9m11DLTx/8.jpg"><div class="caption">“Front row = attendance + selfie proofs 😆✍️”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/j9Hm51Cw/9.jpg"><div class="caption">“Aaj toh main special… kal phir struggles 😭👑”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/FkbH7hcw/10.jpg"><div class="caption">“Future dekhne aaye… fog: try again 😭🌫️”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/60TpfbtT/12.jpg"><div class="caption">“Trek free tha… trauma complimentary 😭🥲”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+    <div class="card"><img src="https://i.ibb.co/rfvZ78n8/18.jpg"><div class="caption">“Sponsored by: Sanskaar Pvt. Ltd. 😂🙏”</div><div class="btn-row"><button class="btn surprise">Surprise</button></div></div>
+
+  </div>
+
+  <!-- MESSAGES LIST -->
+  <div class="message-list" id="messageList"></div>
+
+  <!-- MESSAGE INPUT -->
+  <div class="message-section">
+    <h3>Leave Birthday Messages 💌</h3>
+    <textarea id="messageInput" placeholder="Write your heartfelt two-line message..."></textarea>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button class="btn" id="sendBtn">Send Message</button>
+      <button id="clearBtn" style="background:#eee;color:#333;border-radius:10px;padding:8px 12px;border:none">Clear all</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ZOOM -->
+<div class="zoom-modal" id="zoom"><img></div>
+
+<script>
+/* 🌙 NIGHT MODE */
+const btn = document.getElementById("mode");
+btn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  btn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+});
+
+/* 🔍 IMAGE ZOOM */
+document.querySelectorAll('.card img').forEach(img=>{
+  img.addEventListener('click',()=>{
+    const z=document.getElementById('zoom');
+    z.querySelector('img').src=img.src;
+    z.classList.add('visible');
+  });
+});
+document.getElementById('zoom').addEventListener('click',()=>document.getElementById('zoom').classList.remove('visible'));
+
+/* 🎉 SURPRISE POPUP */
+document.querySelectorAll('.surprise').forEach((btn,i)=>{
+  btn.addEventListener('click',()=>{
+    alert("🎉 Surprise!\n\n" + document.querySelectorAll('.caption')[i].innerText);
+  });
+});
+
+/* 💌 MESSAGE SYSTEM */
+const msgInput=document.getElementById('messageInput');
+const sendBtn=document.getElementById('sendBtn');
+const clearBtn=document.getElementById('clearBtn');
+const messageList=document.getElementById('messageList');
+
+function load(){return JSON.parse(localStorage.getItem('msgs')||"[]")}
+function save(x){localStorage.setItem('msgs',JSON.stringify(x))}
+
+function render(){
+  const arr=load(); messageList.innerHTML="";
+  arr.forEach((t,i)=>{
+    const d=document.createElement('div');
+    d.className="msg";
+    d.innerHTML=`<div>${t}</div>
+    <div style="position:absolute;right:8px;top:6px;">
+     <button onclick="editMsg(${i})">✏️</button>
+     <button onclick="delMsg(${i})">🗑️</button>
+    </div>`;
+    messageList.appendChild(d);
+  });
+}
+
+/* ❤️ Heart Animation */
+function burst(x,y){
+  for(let i=0;i<5;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=x+(Math.random()*40-20)+"px";
+    h.style.bottom=y+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1400);
+  }
+}
+
+/* SEND */
+sendBtn.onclick=()=>{
+  const v=msgInput.value.trim(); if(!v) return;
+  const a=load(); a.push(v); save(a); render(); msgInput.value="";
+  let r=sendBtn.getBoundingClientRect();
+  burst(r.left+r.width/2,window.innerHeight-r.top);
+}
+
+/* EDIT + DELETE */
+window.editMsg=i=>{let a=load();let n=prompt("Edit:",a[i]);if(n!==null){a[i]=n;save(a);render();}}
+window.delMsg=i=>{let a=load();a.splice(i,1);save(a);render();}
+
+clearBtn.onclick=()=>{if(confirm("Delete all?")){save([]);render();}}
+
+render();
+</script>
+
+</body>
+</html>
